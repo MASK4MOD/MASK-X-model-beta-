@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mural de ideas</title>
+  <meta name="description" content="Un mural para guardar ideas, ordenarlas y marcar las que ya están hechas.">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <p class="marca">Mural</p>
+    <button class="tema" id="tema" type="button" aria-pressed="false">Modo oscuro</button>
+  </header>
+
+  <main>
+    <section class="inicio">
+      <h1>Anota la idea antes de que se vaya</h1>
+      <p class="bajada">Escríbela, ponle un tema y márcala cuando esté hecha.</p>
+    </section>
+
+    <form class="nueva" id="nueva">
+      <label for="texto">Tu idea</label>
+      <textarea id="texto" name="texto" rows="3" maxlength="280" required placeholder="Por ejemplo: una página para el taller del barrio"></textarea>
+      <div class="fila">
+        <label class="oculto" for="grupo">Tema</label>
+        <select id="grupo" name="grupo">
+          <option value="proyecto">Proyecto</option>
+          <option value="estudio">Estudio</option>
+          <option value="casa">Casa</option>
+        </select>
+        <button class="guardar" type="submit">Guardar idea</button>
+      </div>
+      <p class="aviso" id="aviso" role="status"></p>
+    </form>
+
+    <section aria-labelledby="titulo-lista">
+      <div class="titulo-lista">
+        <h2 id="titulo-lista">Ideas guardadas</h2>
+        <p id="cuenta"></p>
+      </div>
+      <div class="filtros" id="filtros" role="group" aria-label="Filtrar ideas">
+        <button type="button" data-filtro="todas" aria-pressed="true">Todas</button>
+        <button type="button" data-filtro="pendientes" aria-pressed="false">Pendientes</button>
+        <button type="button" data-filtro="hechas" aria-pressed="false">Hechas</button>
+      </div>
+      <ul class="lista" id="lista"></ul>
+      <p class="vacio" id="vacio" hidden>Aquí no hay ideas todavía.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Las ideas se guardan solo en este navegador.</p>
+  </footer>
+
+  <script src="js/datos.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
